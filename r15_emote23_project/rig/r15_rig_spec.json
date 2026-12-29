@@ -1,0 +1,40 @@
+{
+  "rig_name": "RobloxR15",
+  "armature_name": "RobloxR15_Armature",
+  "template_blend": "rig/roblox_r15_rig.blend",
+  "bone_count": 16,
+  "foot_sole_offset_m": 0.04,
+  "torso_height_m": 0.50,
+  "rest_pelvis_height_m": 0.96,
+  "coordinate_convention_blender": {
+    "up": "+Z",
+    "front": "-Y",
+    "subject_left": "+X"
+  },
+  "fbx_export_convention": {
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "global_scale": 1.0,
+    "add_leaf_bones": false,
+    "bake_anim": true,
+    "single_action_name": "RobloxR15_Emote"
+  },
+  "bones": [
+    {"name": "HumanoidRootPart", "parent": null,               "head": [ 0.00, 0.00, 0.96], "tail": [ 0.00,  0.00, 1.10], "length_m": 0.14},
+    {"name": "LowerTorso",       "parent": "HumanoidRootPart", "head": [ 0.00, 0.00, 0.96], "tail": [ 0.00,  0.00, 1.14], "length_m": 0.18},
+    {"name": "UpperTorso",       "parent": "LowerTorso",       "head": [ 0.00, 0.00, 1.14], "tail": [ 0.00,  0.00, 1.50], "length_m": 0.36},
+    {"name": "Head",             "parent": "UpperTorso",       "head": [ 0.00, 0.00, 1.50], "tail": [ 0.00,  0.00, 1.76], "length_m": 0.26},
+    {"name": "LeftUpperArm",     "parent": "UpperTorso",       "head": [ 0.26, 0.00, 1.46], "tail": [ 0.26,  0.00, 1.18], "length_m": 0.28},
+    {"name": "LeftLowerArm",     "parent": "LeftUpperArm",     "head": [ 0.26, 0.00, 1.18], "tail": [ 0.26,  0.00, 0.92], "length_m": 0.26},
+    {"name": "LeftHand",         "parent": "LeftLowerArm",     "head": [ 0.26, 0.00, 0.92], "tail": [ 0.26,  0.00, 0.80], "length_m": 0.12},
+    {"name": "RightUpperArm",    "parent": "UpperTorso",       "head": [-0.26, 0.00, 1.46], "tail": [-0.26,  0.00, 1.18], "length_m": 0.28},
+    {"name": "RightLowerArm",    "parent": "RightUpperArm",    "head": [-0.26, 0.00, 1.18], "tail": [-0.26,  0.00, 0.92], "length_m": 0.26},
+    {"name": "RightHand",        "parent": "RightLowerArm",    "head": [-0.26, 0.00, 0.92], "tail": [-0.26,  0.00, 0.80], "length_m": 0.12},
+    {"name": "LeftUpperLeg",     "parent": "LowerTorso",       "head": [ 0.11, 0.00, 0.96], "tail": [ 0.11,  0.00, 0.52], "length_m": 0.44},
+    {"name": "LeftLowerLeg",     "parent": "LeftUpperLeg",     "head": [ 0.11, 0.00, 0.52], "tail": [ 0.11,  0.00, 0.06], "length_m": 0.46},
+    {"name": "LeftFoot",         "parent": "LeftLowerLeg",     "head": [ 0.11, 0.00, 0.04], "tail": [ 0.11, -0.16, 0.04], "length_m": 0.16},
+    {"name": "RightUpperLeg",    "parent": "LowerTorso",       "head": [-0.11, 0.00, 0.96], "tail": [-0.11,  0.00, 0.52], "length_m": 0.44},
+    {"name": "RightLowerLeg",    "parent": "RightUpperLeg",    "head": [-0.11, 0.00, 0.52], "tail": [-0.11,  0.00, 0.06], "length_m": 0.46},
+    {"name": "RightFoot",        "parent": "RightLowerLeg",    "head": [-0.11, 0.00, 0.04], "tail": [-0.11, -0.16, 0.04], "length_m": 0.16}
+  ]
+}

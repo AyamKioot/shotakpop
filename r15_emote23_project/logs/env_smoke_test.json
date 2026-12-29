@@ -1,0 +1,145 @@
+{
+  "timestamp_utc": "2026-12-29T10:46:44.479497+00:00",
+  "host_os": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "overall_pass": true,
+  "installed_versions": {
+    "python": {
+      "version": "3.12.16",
+      "executable": "/opt/pyenv/versions/3.12.16/bin/python3",
+      "runnable": true
+    },
+    "opencv": {
+      "version": "5.1.0",
+      "runnable": true
+    },
+    "ffmpeg": {
+      "version_line": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "ffprobe_version_line": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+      "path": "/usr/bin/ffmpeg",
+      "runnable": true
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "runnable": true
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "runnable": true
+    },
+    "mediapipe": {
+      "version": "1.5.0",
+      "has_tasks_pose_landmarker": true,
+      "has_legacy_solutions": false,
+      "heavy_model_path": "/home/antigravity/r15_mocap/models/pose_landmarker_heavy.task",
+      "heavy_model_bytes": 30664242,
+      "runnable": true
+    },
+    "yt_dlp": {
+      "version": "2026.12.12",
+      "module_version": "2026.12.12",
+      "path": "/opt/pyenv/versions/3.12.16/bin/yt-dlp",
+      "curl_cffi": {
+        "installed": false,
+        "version": null
+      },
+      "runnable": true
+    },
+    "blender": {
+      "version_line": "Blender 4.0.2",
+      "path": "/usr/bin/blender",
+      "blender_python_version": "3.12.3",
+      "blender_numpy_version": "1.26.4",
+      "runnable": true
+    }
+  },
+  "env_setup_sh_audit": {
+    "exists": true,
+    "path": "/home/antigravity/env-setup.sh",
+    "lists_scipy": false,
+    "lists_yt_dlp": false,
+    "lists_opencv": true,
+    "lists_mediapipe": true,
+    "lists_ffmpeg": true,
+    "lists_blender": true,
+    "lists_python3_numpy": true,
+    "note": "scipy and yt-dlp are already installed and working in pyenv Python 3.12, though neither is listed in /home/antigravity/env-setup.sh (left unmodified per policy; no reinstallation performed)."
+  },
+  "smoke_tests": {
+    "ffmpeg_opencv_video_read": {
+      "pass": true,
+      "clip_path": "/home/antigravity/r15_emote23_project/validation/smoke/smoke_testsrc.mp4",
+      "clip_bytes": 8450,
+      "ffprobe_codec": "h264",
+      "ffprobe_resolution": "320x240",
+      "ffprobe_r_frame_rate": "30/1",
+      "ffprobe_duration_sec": 1.0,
+      "opencv_opened": true,
+      "opencv_frames_read": 30,
+      "opencv_first_frame_shape": [
+        240,
+        320,
+        3
+      ],
+      "opencv_first_frame_mean_bgr": 126.835,
+      "elapsed_ms": 193.25
+    },
+    "mediapipe_pose_landmarker_heavy": {
+      "pass": true,
+      "model_path": "/home/antigravity/r15_mocap/models/pose_landmarker_heavy.task",
+      "model_bytes": 30664242,
+      "full_model_present": true,
+      "input_image_path": "/home/antigravity/r15_emote23_project/validation/smoke/smoke_pose_input.png",
+      "input_shape_rgb": [
+        640,
+        480,
+        3
+      ],
+      "api": "mediapipe.tasks.vision.PoseLandmarker (IMAGE mode, num_poses=2)",
+      "poses_detected_on_synthetic": 1,
+      "world_poses_on_synthetic": 1,
+      "landmarks_per_pose": 33,
+      "note": "Synthetic stick/silhouette input verifies clean heavy-model loading and inference execution without runtime errors.",
+      "elapsed_ms": 1234.11
+    },
+    "scipy_savgol": {
+      "pass": true,
+      "savgol_max_abs_err": 0.007768
+    },
+    "blender_fbx_export_reimport": {
+      "pass": true,
+      "blender_version": "4.0.2",
+      "blender_python_version": "3.12.3",
+      "blender_numpy_version": "1.26.4",
+      "fbx_path": "/home/antigravity/r15_emote23_project/validation/smoke/smoke_r15.fbx",
+      "fbx_bytes": 40044,
+      "reimported_armature_name": "SmokeR15",
+      "reimported_bones": {
+        "HumanoidRootPart": null,
+        "LowerTorso": "HumanoidRootPart",
+        "UpperTorso": "LowerTorso"
+      },
+      "reimported_actions_count": 1,
+      "reimported_action_name": "SmokeR15|Scene",
+      "reimported_fcurves_count": 39,
+      "reimported_frame_range": [
+        2,
+        16
+      ],
+      "reimported_scene_fps": 30,
+      "reimported_scene_fps_base": 1.0,
+      "reimported_animated_bones": [
+        "HumanoidRootPart",
+        "LowerTorso",
+        "UpperTorso"
+      ],
+      "root_world_z_samples": {
+        "1": 0.96,
+        "8": 1.1962,
+        "15": 0.9738
+      },
+      "elapsed_ms": 1431.76,
+      "pyenv_stripped": true,
+      "dist_packages_injected": true
+    }
+  }
+}

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Roblox R15 Emote — Final vs Baseline 3D Studio Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    canvas { touch-action: none; }
+    input[type="range"] { touch-action: pan-x; }
+  </style>
+</head>
+<body class="bg-[var(--background,#0f1219)] text-[var(--foreground,#eef2ff)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto p-3 sm:p-4 space-y-3">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border,#242b3d)]">
+      <div>
+        <h1 class="text-base sm:text-lg font-semibold tracking-tight">Roblox R15 Emote — Final vs Baseline Preview</h1>
+        <p id="metaSub" class="text-xs text-[var(--muted-foreground,#94a3b8)]">Memuat data animasi hasil ekspor emote.fbx...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-medium">R15 · 16 Bones</span>
+        <span id="badgeDur" class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30 font-mono">8.60s · 30 FPS</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono">Error -87.1%</span>
+      </div>
+    </header>
+
+    <!-- Version Selector Bar (Final / Baseline / Split Compare) -->
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border,#242b3d)] bg-[var(--card,#151a26)] px-3 py-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[var(--muted-foreground,#94a3b8)] font-medium mr-1">Versi 3D:</span>
+        <button data-ver="final" class="ver-btn px-3 py-1.5 rounded-lg font-semibold bg-sky-600 text-white shadow">Final (Cycle 4)</button>
+        <button data-ver="baseline" class="ver-btn px-3 py-1.5 rounded-lg font-medium bg-white/10">Baseline (v0)</button>
+        <button data-ver="compare" class="ver-btn px-3 py-1.5 rounded-lg font-medium bg-white/10">Bandingkan: Base vs Final</button>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-[11px]">
+        <span id="footStatusL" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">L: PLANTED</span>
+        <span id="footStatusR" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">R: PLANTED</span>
+      </div>
+    </div>
+
+    <!-- Main Viewport Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <!-- 3D Studio Canvas -->
+      <div class="lg:col-span-8 relative rounded-xl overflow-hidden border border-[var(--border,#242b3d)] bg-[var(--card,#151a26)]">
+        <canvas id="stage" class="w-full block" style="height: min(56vh, 480px);"></canvas>
+
+        <!-- Camera Presets (Top-Left) -->
+        <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+          <button data-cam="persp" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600 text-white shadow">Perspektif</button>
+          <button data-cam="front" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15">Depan</button>
+          <button data-cam="side" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15">Samping</button>
+          <button data-cam="back" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15">Belakang</button>
+        </div>
+
+        <!-- Overlay Toggles (Top-Right) -->
+        <div class="absolute top-2.5 right-2.5 flex flex-wrap justify-end gap-1.5">
+          <button id="btnSkeleton" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15">Skeleton: OFF</button>
+          <button id="btnFoot" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white border border-emerald-400/40">Kontak Kaki: ON</button>
+          <button id="btnRef" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/90 text-white border border-sky-400/40">Ref: ON</button>
+        </div>
+
+        <!-- Touch Hint -->
+        <div class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-black/45 text-[11px] text-slate-200 pointer-events-none">
+          1 jari: putar kamera · 2 jari / scroll: zoom · kamera tetap statis
+        </div>
+      </div>
+
+      <!-- Reference Panel -->
+      <div id="refPanel" class="lg:col-span-4 rounded-xl border border-[var(--border,#242b3d)] bg-[var(--card,#151a26)] p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium">Referensi Tersinkronisasi</span>
+          <span class="text-[var(--muted-foreground,#94a3b8)] font-mono">ROI-Lock v2</span>
+        </div>
+        <div class="relative rounded-lg overflow-hidden bg-black/40 border border-[var(--border,#242b3d)] flex items-center justify-center" style="height: min(44vh, 380px);">
+          <video id="refVideo" src="../output/tracking_preview.mp4" muted playsinline preload="auto" class="w-full h-full object-contain hidden"></video>
+          <canvas id="refCanvas" class="w-full h-full block"></canvas>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <span id="posePhase">Fase 1: Prep & Kumpul Tengah</span>
+          <button id="btnRefSource" class="px-2 py-1 rounded bg-white/10 hover:bg-white/15 text-xs text-[var(--foreground,#eef2ff)]">Mode: Skeleton 2D</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playback Controls -->
+    <section class="rounded-xl border border-[var(--border,#242b3d)] bg-[var(--card,#151a26)] p-3 space-y-3">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span id="timeLabel">00.00s / 08.60s</span>
+          <span id="frameLabel">Frame 1 / 258</span>
+        </div>
+        <input id="scrubber" type="range" min="0" max="257" step="1" value="0" class="w-full accent-sky-500 h-2 cursor-pointer" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="btnPlay" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow min-w-[84px]">Pause</button>
+          <button id="btnRestart" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/15">Restart</button>
+          <button id="btnLoop" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600/85 text-white">Loop: ON</button>
+        </div>
+
+        <div class="flex items-center gap-1 overflow-x-auto">
+          <span class="text-xs text-[var(--muted-foreground,#94a3b8)] mr-1">Speed:</span>
+          <button data-spd="0.25" class="spd-btn px-2 py-1 rounded text-xs bg-white/10">0.25x</button>
+          <button data-spd="0.5" class="spd-btn px-2 py-1 rounded text-xs bg-white/10">0.5x</button>
+          <button data-spd="1" class="spd-btn px-2 py-1 rounded text-xs bg-sky-600 text-white font-semibold">1x</button>
+          <button data-spd="1.5" class="spd-btn px-2 py-1 rounded text-xs bg-white/10">1.5x</button>
+          <button data-spd="2" class="spd-btn px-2 py-1 rounded text-xs bg-white/10">2x</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Artifacts -->
+    <section class="rounded-xl border border-[var(--border,#242b3d)] bg-[var(--card,#151a26)] p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 class="text-xs sm:text-sm font-semibold">Unduh Aset Ekspor Final</h2>
+        <span class="text-xs text-[var(--muted-foreground,#94a3b8)]">Siap impor ke Roblox Studio (R15 · 258 frame)</span>
+      </div>
+      <div id="downloadGrid" class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
+        <a id="dlFbx" href="../output/emote.fbx" download="emote.fbx" class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-center">emote.fbx</a>
+        <a id="dlZip" href="../r15_emote_bundle.zip" download="r15_emote_bundle.zip" class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-center">ZIP Lengkap</a>
+        <a id="dlComp" href="../output/comparison_preview.mp4" download="comparison_preview.mp4" class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-center">comparison.mp4</a>
+        <a id="dlGlb" href="../output/emote.glb" download="emote.glb" class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 font-medium text-center">emote.glb</a>
+        <a id="dlBlend" href="../output/emote.blend" download="emote.blend" class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 font-medium text-center">emote.blend</a>
+        <a id="dlTrack" href="../output/tracking_preview.mp4" download="tracking_preview.mp4" class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 font-medium text-center">tracking.mp4</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  /*__INJECT_PAYLOAD_HERE__*/
+  </script>
+
+  <script>
+  (async function() {
+    let FINAL_DATA = window.__EMOTE_DATA__ || null;
+    let BASE_DATA = window.__BASE_DATA__ || null;
+
+    if (!FINAL_DATA) {
+      const r1 = await fetch('./animation_data.json');
+      if (!r1.ok) throw new Error('Gagal memuat animation_data.json');
+      FINAL_DATA = await r1.json();
+    }
+    if (!BASE_DATA) {
+      try {
+        const r2 = await fetch('./baseline_animation_data.json');
+        if (r2.ok) BASE_DATA = await r2.json();
+      } catch (_) {}
+    }
+
+    // If embedded base64 blobs are present (standalone Android artifact), wire direct offline downloads!
+    if (window.__FBX_B64__) {
+      function dlB64(b64, fname, mime) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+        const a = document.createElement('a'); a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      const grid = document.getElementById('downloadGrid');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs';
+      grid.innerHTML = '';
+      const b1 = document.createElement('button');
+      b1.id = 'dlFbxBtn';
+      b1.className = 'px-3 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold';
+      b1.textContent = 'Unduh emote.fbx Final (Roblox Studio)';
+      b1.onclick = () => dlB64(window.__FBX_B64__, 'emote.fbx', 'application/octet-stream');
+      const b2 = document.createElement('button');
+      b2.id = 'dlGlbBtn';
+      b2.className = 'px-3 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold';
+      b2.textContent = 'Unduh emote.glb Final (3D Binary)';
+      b2.onclick = () => dlB64(window.__GLB_B64__, 'emote.glb', 'model/gltf-binary');
+      grid.append(b1, b2);
+    }
+
+    const FPS = FINAL_DATA.fps || 30;
+    const TOTAL = FINAL_DATA.frames_count;
+    const DURATION = FINAL_DATA.duration;
+
+    document.getElementById('metaSub').textContent = `Sumber: ${FINAL_DATA.source} · ${TOTAL} frame @ ${FPS} FPS (dievaluasi langsung dari FBX)`;
+    document.getElementById('badgeDur').textContent = `${DURATION.toFixed(2)}s · ${FPS} FPS`;
+    const scrubber = document.getElementById('scrubber');
+    scrubber.max = String(TOTAL - 1);
+
+    let playing = true, loop = true, speed = 1.0, currentTime = 0;
+    let showSkeleton = false, showFootMarkers = true, showRef = true, useVideoRef = false;
+    let viewMode = 'final'; // 'final' | 'baseline' | 'compare'
+
+    const cam = { yaw: 0.36, pitch: 0.14, dist: 3.30, targetY: 0.92 };
+    const CAM_PRESETS = {
+      persp: { yaw: 0.36, pitch: 0.14, dist: 3.30 },
+      front: { yaw: 0.0,  pitch: 0.06, dist: 3.15 },
+      side:  { yaw: Math.PI / 2, pitch: 0.08, dist: 3.20 },
+      back:  { yaw: Math.PI, pitch: 0.08, dist: 3.20 },
+    };
+
+    const stage = document.getElementById('stage');
+    const ctx = stage.getContext('2d');
+    const refCanvas = document.getElementById('refCanvas');
+    const rctx = refCanvas.getContext('2d');
+    const refVideo = document.getElementById('refVideo');
+    const refPanel = document.getElementById('refPanel');
+    const btnRefSource = document.getElementById('btnRefSource');
+
+    if (!window.__FBX_B64__) {
+      refVideo.addEventListener('loadedmetadata', () => { useVideoRef = true; updateRefModeUI(); });
+      refVideo.addEventListener('error', () => { useVideoRef = false; btnRefSource.disabled = true; btnRefSource.classList.add('opacity-50'); updateRefModeUI(); });
+    } else {
+      refVideo.removeAttribute('src');
+      btnRefSource.textContent = 'Mode: Skeleton 2D';
+      btnRefSource.disabled = true;
+      btnRefSource.classList.add('opacity-60');
+    }
+
+    function updateRefModeUI() {
+      if (useVideoRef) {
+        refVideo.classList.remove('hidden'); refCanvas.classList.add('hidden');
+        btnRefSource.textContent = 'Mode: Video Tracking';
+      } else {
+        refVideo.classList.add('hidden'); refCanvas.classList.remove('hidden');
+        btnRefSource.textContent = 'Mode: Skeleton 2D';
+      }
+    }
+    btnRefSource.addEventListener('click', () => {
+      if (refVideo.readyState >= 1) { useVideoRef = !useVideoRef; updateRefModeUI(); }
+    });
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = stage.getBoundingClientRect();
+      stage.width = Math.max(1, Math.floor(rect.width * dpr));
+      stage.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const rrect = refCanvas.getBoundingClientRect();
+      if (rrect.width > 0 && rrect.height > 0) {
+        refCanvas.width = Math.max(1, Math.floor(rrect.width * dpr));
+        refCanvas.height = Math.max(1, Math.floor(rrect.height * dpr));
+        rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('themechange', () => renderFrame(currentTime * FPS));
+    resizeCanvases();
+
+    // Touch & pointer orbit + pinch zoom
+    const pointers = new Map();
+    let prevPinchDist = null;
+    stage.addEventListener('pointerdown', (e) => {
+      stage.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      prevPinchDist = null;
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      const prev = pointers.get(e.pointerId);
+      const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        cam.yaw -= dx * 0.01;
+        cam.pitch = Math.max(-0.35, Math.min(1.15, cam.pitch + dy * 0.008));
+      } else if (pointers.size === 2) {
+        const pts = Array.from(pointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (prevPinchDist !== null) cam.dist = Math.max(1.5, Math.min(6.5, cam.dist * (prevPinchDist / Math.max(dist, 1))));
+        prevPinchDist = dist;
+      }
+    });
+    const relPtr = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) prevPinchDist = null; };
+    stage.addEventListener('pointerup', relPtr);
+    stage.addEventListener('pointercancel', relPtr);
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); cam.dist = Math.max(1.5, Math.min(6.5, cam.dist + e.deltaY * 0.0025)); }, { passive: false });
+
+    // Controls
+    const btnPlay = document.getElementById('btnPlay');
+    const btnLoop = document.getElementById('btnLoop');
+    const btnSkeleton = document.getElementById('btnSkeleton');
+    const btnFoot = document.getElementById('btnFoot');
+    const btnRef = document.getElementById('btnRef');
+
+    btnPlay.addEventListener('click', () => { playing = !playing; btnPlay.textContent = playing ? 'Pause' : 'Play'; });
+    document.getElementById('btnRestart').addEventListener('click', () => { currentTime = 0; playing = true; btnPlay.textContent = 'Pause'; });
+    btnLoop.addEventListener('click', () => {
+      loop = !loop;
+      btnLoop.textContent = loop ? 'Loop: ON' : 'Loop: OFF';
+      btnLoop.className = loop ? 'px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600/85 text-white' : 'px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white/10';
+    });
+    btnSkeleton.addEventListener('click', () => {
+      showSkeleton = !showSkeleton;
+      btnSkeleton.textContent = showSkeleton ? 'Skeleton: ON' : 'Skeleton: OFF';
+      btnSkeleton.className = showSkeleton ? 'px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white border border-emerald-400/40' : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15';
+    });
+    btnFoot.addEventListener('click', () => {
+      showFootMarkers = !showFootMarkers;
+      btnFoot.textContent = showFootMarkers ? 'Kontak Kaki: ON' : 'Kontak Kaki: OFF';
+      btnFoot.className = showFootMarkers ? 'px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white border border-emerald-400/40' : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15';
+    });
+    btnRef.addEventListener('click', () => {
+      showRef = !showRef;
+      btnRef.textContent = showRef ? 'Ref: ON' : 'Ref: OFF';
+      refPanel.classList.toggle('hidden', !showRef);
+      setTimeout(resizeCanvases, 10);
+    });
+    scrubber.addEventListener('input', () => { currentTime = Number(scrubber.value) / FPS; });
+
+    document.querySelectorAll('.spd-btn').forEach(btn => btn.addEventListener('click', () => {
+      speed = Number(btn.dataset.spd);
+      document.querySelectorAll('.spd-btn').forEach(b => b.className = 'spd-btn px-2 py-1 rounded text-xs bg-white/10');
+      btn.className = 'spd-btn px-2 py-1 rounded text-xs bg-sky-600 text-white font-semibold';
+    }));
+    document.querySelectorAll('.cam-btn').forEach(btn => btn.addEventListener('click', () => {
+      const p = CAM_PRESETS[btn.dataset.cam];
+      cam.yaw = p.yaw; cam.pitch = p.pitch; cam.dist = p.dist;
+      document.querySelectorAll('.cam-btn').forEach(b => b.className = 'cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-slate-100 border border-white/15');
+      btn.className = 'cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600 text-white shadow';
+    }));
+    document.querySelectorAll('.ver-btn').forEach(btn => btn.addEventListener('click', () => {
+      if ((btn.dataset.ver === 'baseline' || btn.dataset.ver === 'compare') && !BASE_DATA) return;
+      viewMode = btn.dataset.ver;
+      document.querySelectorAll('.ver-btn').forEach(b => b.className = 'ver-btn px-3 py-1.5 rounded-lg font-medium bg-white/10');
+      btn.className = 'ver-btn px-3 py-1.5 rounded-lg font-semibold bg-sky-600 text-white shadow';
+    }));
+
+    // 3D math helpers
+    const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+    const add = (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+    const mul = (a, s) => [a[0]*s, a[1]*s, a[2]*s];
+    const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const LIGHT_DIR = norm([0.55, 0.82, 0.65]);
+    const CUBE_FACES = [[0,1,2,3],[4,7,6,5],[0,4,5,1],[2,6,7,3],[0,3,7,4],[1,5,6,2]];
+
+    function projectPoint(p, camPos, right, up, fwd, w, h, fovScale) {
+      const rel = sub(p, camPos);
+      const z = dot(rel, fwd);
+      if (z < 0.08) return null;
+      return [w * 0.5 + (dot(rel, right) / z) * fovScale, h * 0.5 - (dot(rel, up) / z) * fovScale, z];
+    }
+    function shadeColor(hex, intensity) {
+      const v = parseInt(hex.slice(1), 16);
+      const k = Math.max(0.28, Math.min(1.22, intensity));
+      return `rgb(${Math.min(255, Math.round(((v>>16)&255)*k))},${Math.min(255, Math.round(((v>>8)&255)*k))},${Math.min(255, Math.round((v&255)*k))})`;
+    }
+    function buildBoxQuads(center, axX, axY, axZ, sx, sy, sz, colorHex) {
+      const hx = sx*0.5, hy = sy*0.5, hz = sz*0.5;
+      const signs = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+      const verts = signs.map(([dx,dy,dz]) => add(center, add(add(mul(axX, dx*hx), mul(axY, dy*hy)), mul(axZ, dz*hz))));
+      return CUBE_FACES.map(idx => {
+        const pts = idx.map(i => verts[i]);
+        const n = norm(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
+        return { pts, color: shadeColor(colorHex, 0.42 + 0.65 * Math.max(0, dot(n, LIGHT_DIR))) };
+      });
+    }
+
+    function evalBones(dataset, frameFloat, xOffset) {
+      const n = dataset.frames_count;
+      const f0 = Math.max(0, Math.min(n - 1, Math.floor(frameFloat)));
+      const f1 = Math.min(n - 1, f0 + 1);
+      const alpha = frameFloat - f0;
+      const b0 = dataset.frames[f0], b1 = dataset.frames[f1];
+      const out = [];
+      for (let i = 0; i < dataset.bones.length; i++) {
+        const a = b0[i], b = b1[i];
+        const head = [lerp(a[0], b[0], alpha) + xOffset, lerp(a[1], b[1], alpha), lerp(a[2], b[2], alpha)];
+        const tail = [lerp(a[3], b[3], alpha) + xOffset, lerp(a[4], b[4], alpha), lerp(a[5], b[5], alpha)];
+        const axX  = norm([lerp(a[6], b[6], alpha), lerp(a[7], b[7], alpha), lerp(a[8], b[8], alpha)]);
+        const axY  = norm(sub(tail, head));
+        const axZ  = norm(cross(axX, axY));
+        out.push({ head, tail, mid: mul(add(head, tail), 0.5), axX: norm(cross(axY, axZ)), axY, axZ });
+      }
+      const fc = dataset.foot_contacts ? dataset.foot_contacts[f0] : [1, 1];
+      return { bonesEval: out, footContacts: fc };
+    }
+
+    function drawAvatarIntoQuads(dataset, bonesEval, footContacts, drawQuads, camPos, right, up, fwd, w, h, fovScale, isLight, tintTorso, tagLabel) {
+      // Contact shadow
+      const rootMid = bonesEval[0].mid;
+      const shPts = [];
+      for (let k = 0; k < 18; k++) {
+        const ang = (k / 18) * Math.PI * 2;
+        const sp = projectPoint([rootMid[0] + Math.cos(ang)*0.34, 0.002, rootMid[2] + Math.sin(ang)*0.26], camPos, right, up, fwd, w, h, fovScale);
+        if (sp) shPts.push(sp);
+      }
+      if (shPts.length > 4) {
+        ctx.fillStyle = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(0,0,0,0.40)';
+        ctx.beginPath(); ctx.moveTo(shPts[0][0], shPts[0][1]);
+        for (let k = 1; k < shPts.length; k++) ctx.lineTo(shPts[k][0], shPts[k][1]);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Foot contact floor markers
+      if (showFootMarkers) {
+        const lfIdx = dataset.bones.indexOf('LeftFoot');
+        const rfIdx = dataset.bones.indexOf('RightFoot');
+        [[lfIdx, footContacts[0]], [rfIdx, footContacts[1]]].forEach(([fi, planted]) => {
+          const fmid = bonesEval[fi].mid;
+          const rPts = [];
+          for (let k = 0; k < 18; k++) {
+            const ang = (k / 18) * Math.PI * 2;
+            const rp = projectPoint([fmid[0] + Math.cos(ang)*0.11, 0.005, fmid[2] + Math.sin(ang)*0.14], camPos, right, up, fwd, w, h, fovScale);
+            if (rp) rPts.push(rp);
+          }
+          if (rPts.length > 4) {
+            ctx.strokeStyle = planted ? '#34d399' : '#f97316';
+            ctx.fillStyle = planted ? 'rgba(52,211,153,0.22)' : 'rgba(249,115,22,0.12)';
+            ctx.lineWidth = planted ? 2.2 : 1.2;
+            ctx.beginPath(); ctx.moveTo(rPts[0][0], rPts[0][1]);
+            for (let k = 1; k < rPts.length; k++) ctx.lineTo(rPts[k][0], rPts[k][1]);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+          }
+        });
+      }
+
+      // 3D boxes
+      for (let i = 0; i < dataset.bones.length; i++) {
+        const box = dataset.boxes[i];
+        if (!box) continue;
+        const be = bonesEval[i];
+        const [sx, sz, sy] = box.size;
+        const col = (tintTorso && (dataset.bones[i] === 'UpperTorso' || dataset.bones[i].endsWith('UpperArm'))) ? tintTorso : box.color;
+        for (const q of buildBoxQuads(be.mid, be.axX, be.axY, be.axZ, sx, sy, sz, col)) drawQuads.push(q);
+        if (dataset.bones[i] === 'Head') {
+          const visorPos = add(be.mid, add(mul(be.axZ, 0.125), mul(be.axY, 0.01)));
+          for (const q of buildBoxQuads(visorPos, be.axX, be.axY, be.axZ, 0.16, 0.06, 0.025, '#111827')) drawQuads.push(q);
+        }
+      }
+
+      if (tagLabel) {
+        const headTop = add(bonesEval[3].tail, [0, 0.14, 0]);
+        const lp = projectPoint(headTop, camPos, right, up, fwd, w, h, fovScale);
+        if (lp) {
+          ctx.font = 'bold 12px ui-sans-serif, system-ui, sans-serif';
+          const tw = ctx.measureText(tagLabel).width;
+          ctx.fillStyle = 'rgba(0,0,0,0.62)';
+          ctx.fillRect(lp[0] - tw*0.5 - 6, lp[1] - 10, tw + 12, 18);
+          ctx.fillStyle = tintTorso ? '#cbd5e1' : '#38bdf8';
+          ctx.fillText(tagLabel, lp[0] - tw*0.5, lp[1] + 3);
+        }
+      }
+    }
+
+    const REF_CONNS = [[1,2],[1,3],[3,5],[2,4],[4,6],[1,7],[2,8],[7,8],[7,9],[9,11],[8,10],[10,12]];
+    function drawRef2D(frameIdx) {
+      const rrect = refCanvas.getBoundingClientRect();
+      const w = rrect.width, h = rrect.height;
+      rctx.clearRect(0, 0, w, h);
+      rctx.fillStyle = '#0c1018';
+      rctx.fillRect(0, 0, w, h);
+      const pts = FINAL_DATA.ref_2d[frameIdx];
+      if (!pts) return;
+      const scale = Math.min(w / 0.5625, h);
+      const ox = (w - scale * 0.5625) * 0.5, oy = (h - scale) * 0.5;
+      const mapPt = (p) => [ox + p[0] * scale * 0.5625, oy + p[1] * scale];
+      rctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      rctx.strokeRect(ox, oy, scale * 0.5625, scale);
+      rctx.lineWidth = 2.5; rctx.strokeStyle = '#38bdf8';
+      for (const [a, b] of REF_CONNS) {
+        const pa = mapPt(pts[a]), pb = mapPt(pts[b]);
+        rctx.beginPath(); rctx.moveTo(pa[0], pa[1]); rctx.lineTo(pb[0], pb[1]); rctx.stroke();
+      }
+      rctx.fillStyle = '#34d399';
+      for (const p of pts) {
+        const [x, y] = mapPt(p);
+        rctx.beginPath(); rctx.arc(x, y, 3.5, 0, Math.PI * 2); rctx.fill();
+      }
+    }
+
+    function renderFrame(frameFloat) {
+      const f0 = Math.max(0, Math.min(TOTAL - 1, Math.floor(frameFloat)));
+      const rect = stage.getBoundingClientRect();
+      const w = rect.width, h = rect.height;
+      const isLight = document.documentElement.classList.contains('light');
+      const grad = ctx.createRadialGradient(w*0.5, h*0.42, 20, w*0.5, h*0.5, Math.max(w, h)*0.75);
+      grad.addColorStop(0, isLight ? '#f8fafc' : '#1e2638');
+      grad.addColorStop(1, isLight ? '#dce3ee' : '#0d111a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const effDist = viewMode === 'compare' ? cam.dist * 1.18 : cam.dist;
+      const target = [0, cam.targetY, 0];
+      const camPos = [effDist * Math.cos(cam.pitch) * Math.sin(cam.yaw), cam.targetY + effDist * Math.sin(cam.pitch), effDist * Math.cos(cam.pitch) * Math.cos(cam.yaw)];
+      const fwd = norm(sub(target, camPos));
+      const right = norm(cross(fwd, [0, 1, 0]));
+      const up = cross(right, fwd);
+      const fovScale = Math.min(w, h) * 0.92;
+
+      // Studio floor grid (y=0)
+      ctx.lineWidth = 1;
+      for (let g = -2.0; g <= 2.01; g += 0.4) {
+        ctx.strokeStyle = Math.abs(g) < 0.01 ? 'rgba(56,189,248,0.32)' : (isLight ? 'rgba(15,23,42,0.10)' : 'rgba(148,163,184,0.12)');
+        const p1 = projectPoint([g, 0, -2.0], camPos, right, up, fwd, w, h, fovScale);
+        const p2 = projectPoint([g, 0,  2.0], camPos, right, up, fwd, w, h, fovScale);
+        if (p1 && p2) { ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
+        const q1 = projectPoint([-2.0, 0, g], camPos, right, up, fwd, w, h, fovScale);
+        const q2 = projectPoint([ 2.0, 0, g], camPos, right, up, fwd, w, h, fovScale);
+        if (q1 && q2) { ctx.beginPath(); ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke(); }
+      }
+
+      const drawQuads = [];
+      const activeSkeletons = [];
+      let hudFootContacts = [1, 1];
+
+      if (viewMode === 'compare' && BASE_DATA) {
+        const eb = evalBones(BASE_DATA, frameFloat, -0.58);
+        const ef = evalBones(FINAL_DATA, frameFloat, +0.58);
+        drawAvatarIntoQuads(BASE_DATA, eb.bonesEval, eb.footContacts, drawQuads, camPos, right, up, fwd, w, h, fovScale, isLight, '#64748b', 'BASELINE');
+        drawAvatarIntoQuads(FINAL_DATA, ef.bonesEval, ef.footContacts, drawQuads, camPos, right, up, fwd, w, h, fovScale, isLight, null, 'FINAL');
+        activeSkeletons.push(eb.bonesEval, ef.bonesEval);
+        hudFootContacts = ef.footContacts;
+      } else if (viewMode === 'baseline' && BASE_DATA) {
+        const eb = evalBones(BASE_DATA, frameFloat, 0.0);
+        drawAvatarIntoQuads(BASE_DATA, eb.bonesEval, eb.footContacts, drawQuads, camPos, right, up, fwd, w, h, fovScale, isLight, '#64748b', 'BASELINE (v0)');
+        activeSkeletons.push(eb.bonesEval);
+        hudFootContacts = eb.footContacts;
+      } else {
+        const ef = evalBones(FINAL_DATA, frameFloat, 0.0);
+        drawAvatarIntoQuads(FINAL_DATA, ef.bonesEval, ef.footContacts, drawQuads, camPos, right, up, fwd, w, h, fovScale, isLight, null, null);
+        activeSkeletons.push(ef.bonesEval);
+        hudFootContacts = ef.footContacts;
+      }
+
+      // Depth-sort & draw 3D quads
+      const projectedQuads = [];
+      for (const q of drawQuads) {
+        const ppts = []; let depthSum = 0; let ok = true;
+        for (const pt of q.pts) {
+          const pp = projectPoint(pt, camPos, right, up, fwd, w, h, fovScale);
+          if (!pp) { ok = false; break; }
+          ppts.push(pp); depthSum += pp[2];
+        }
+        if (!ok) continue;
+        const area = (ppts[1][0]-ppts[0][0])*(ppts[2][1]-ppts[0][1]) - (ppts[1][1]-ppts[0][1])*(ppts[2][0]-ppts[0][0]);
+        if (area >= 0) continue;
+        projectedQuads.push({ ppts, depth: depthSum * 0.25, color: q.color });
+      }
+      projectedQuads.sort((a, b) => b.depth - a.depth);
+      for (const pq of projectedQuads) {
+        ctx.fillStyle = pq.color; ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 0.75;
+        ctx.beginPath(); ctx.moveTo(pq.ppts[0][0], pq.ppts[0][1]);
+        ctx.lineTo(pq.ppts[1][0], pq.ppts[1][1]); ctx.lineTo(pq.ppts[2][0], pq.ppts[2][1]); ctx.lineTo(pq.ppts[3][0], pq.ppts[3][1]);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      if (showSkeleton) {
+        ctx.lineWidth = 2.4;
+        for (const sk of activeSkeletons) {
+          for (const be of sk) {
+            const ph = projectPoint(be.head, camPos, right, up, fwd, w, h, fovScale);
+            const pt = projectPoint(be.tail, camPos, right, up, fwd, w, h, fovScale);
+            if (ph && pt) {
+              ctx.strokeStyle = '#34d399'; ctx.beginPath(); ctx.moveTo(ph[0], ph[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+              ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(ph[0], ph[1], 3.8, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+      }
+
+      // HUD telemetry
+      document.getElementById('timeLabel').textContent = `${currentTime.toFixed(2).padStart(5,'0')}s / ${DURATION.toFixed(2).padStart(5,'0')}s`;
+      document.getElementById('frameLabel').textContent = `Frame ${f0 + 1} / ${TOTAL}`;
+      document.getElementById('posePhase').textContent =
+        currentTime < 0.8 ? 'Fase 1: Prep & Kumpul Tengah' :
+        currentTime < 3.1 ? 'Fase 2: Rentang Tangan + Angkat/Silang Kaki' :
+        currentTime < 5.3 ? 'Fase 3: Putar 3/4 Samping + Groove Pinggul' :
+        'Fase 4: Kedua Tangan ke Kepala + Finale Sway';
+      scrubber.value = String(f0);
+
+      const fl = document.getElementById('footStatusL'), fr = document.getElementById('footStatusR');
+      fl.textContent = hudFootContacts[0] ? 'L: PLANTED' : 'L: LIFTED';
+      fl.className = hudFootContacts[0] ? 'px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400' : 'px-2 py-0.5 rounded bg-amber-500/15 text-amber-400';
+      fr.textContent = hudFootContacts[1] ? 'R: PLANTED' : 'R: LIFTED';
+      fr.className = hudFootContacts[1] ? 'px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400' : 'px-2 py-0.5 rounded bg-amber-500/15 text-amber-400';
+
+      if (showRef) {
+        if (useVideoRef && refVideo.readyState >= 2) {
+          if (Math.abs(refVideo.currentTime - currentTime) > 0.08) {
+            refVideo.currentTime = Math.min(refVideo.duration || DURATION, currentTime);
+          }
+        } else {
+          drawRef2D(f0);
+        }
+      }
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      lastTs = now;
+      if (playing) {
+        currentTime += dt * speed;
+        if (currentTime >= DURATION) {
+          if (loop) currentTime = currentTime % DURATION;
+          else { currentTime = DURATION - (1 / FPS); playing = false; btnPlay.textContent = 'Play'; }
+        }
+      }
+      renderFrame(currentTime * FPS);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>

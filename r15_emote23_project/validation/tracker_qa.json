@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "motion_data_bytes": 650087,
+  "tracking_report_bytes": 7581,
+  "tracking_preview_bytes": 3203861,
+  "video_frames_decoded_by_opencv": 200,
+  "video_streams_count": 1,
+  "audio_streams_count": 0,
+  "nan_inf_count": 0,
+  "schema_consistent_with_report": true,
+  "duration_under_10s": true,
+  "jump_count": 3,
+  "audit_strip_path": "/home/antigravity/r15_emote23_project/validation/tracker_audit_strip.jpg"
+}

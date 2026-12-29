@@ -1,0 +1,145 @@
+{
+  "zip_path": "/home/antigravity/r15_emote23_project/output/roblox_r15_emote23_final.zip",
+  "zip_bytes": 8421050,
+  "zip_sha256": "0fe340f95946894dbe7a0cc0f832e37cd466ad6c5548be80681ffb06d80040eb",
+  "crc_test_ok": true,
+  "file_count": 24,
+  "total_uncompressed_bytes": 11714405,
+  "missing_required": [],
+  "violations": [],
+  "pass": true,
+  "entries": [
+    {
+      "archive_path": "README.md",
+      "uncompressed_bytes": 8223,
+      "compressed_bytes": 3749
+    },
+    {
+      "archive_path": "comparison_preview.mp4",
+      "uncompressed_bytes": 2850623,
+      "compressed_bytes": 2849352
+    },
+    {
+      "archive_path": "emote.blend",
+      "uncompressed_bytes": 1703476,
+      "compressed_bytes": 356284
+    },
+    {
+      "archive_path": "emote.fbx",
+      "uncompressed_bytes": 665596,
+      "compressed_bytes": 128688
+    },
+    {
+      "archive_path": "emote.glb",
+      "uncompressed_bytes": 256368,
+      "compressed_bytes": 67647
+    },
+    {
+      "archive_path": "evaluation_report.md",
+      "uncompressed_bytes": 18668,
+      "compressed_bytes": 8070
+    },
+    {
+      "archive_path": "motion_data.json",
+      "uncompressed_bytes": 650087,
+      "compressed_bytes": 161679
+    },
+    {
+      "archive_path": "preview/baseline_animation_data.json",
+      "uncompressed_bytes": 283320,
+      "compressed_bytes": 81085
+    },
+    {
+      "archive_path": "preview/final_animation_data.json",
+      "uncompressed_bytes": 283185,
+      "compressed_bytes": 81066
+    },
+    {
+      "archive_path": "preview/index.html",
+      "uncompressed_bytes": 57830,
+      "compressed_bytes": 15046
+    },
+    {
+      "archive_path": "preview/ref_segment.mp4",
+      "uncompressed_bytes": 1356153,
+      "compressed_bytes": 1354390
+    },
+    {
+      "archive_path": "scripts/analyze_camera_jumps23.py",
+      "uncompressed_bytes": 39621,
+      "compressed_bytes": 11363
+    },
+    {
+      "archive_path": "scripts/analyze_video23.py",
+      "uncompressed_bytes": 19120,
+      "compressed_bytes": 5717
+    },
+    {
+      "archive_path": "scripts/build_standalone_preview23.py",
+      "uncompressed_bytes": 8304,
+      "compressed_bytes": 3003
+    },
+    {
+      "archive_path": "scripts/evaluate_emote23.py",
+      "uncompressed_bytes": 37875,
+      "compressed_bytes": 10285
+    },
+    {
+      "archive_path": "scripts/export_preview_data23.py",
+      "uncompressed_bytes": 26406,
+      "compressed_bytes": 7555
+    },
+    {
+      "archive_path": "scripts/package_zip23.py",
+      "uncompressed_bytes": 12227,
+      "compressed_bytes": 3577
+    },
+    {
+      "archive_path": "scripts/render_comparison23.py",
+      "uncompressed_bytes": 30470,
+      "compressed_bytes": 9101
+    },
+    {
+      "archive_path": "scripts/retarget_emote23_r15.py",
+      "uncompressed_bytes": 71098,
+      "compressed_bytes": 19234
+    },
+    {
+      "archive_path": "scripts/track_emote23.py",
+      "uncompressed_bytes": 73806,
+      "compressed_bytes": 20690
+    },
+    {
+      "archive_path": "scripts/validate_fbx23.py",
+      "uncompressed_bytes": 35718,
+      "compressed_bytes": 9527
+    },
+    {
+      "archive_path": "tracking_preview.mp4",
+      "uncompressed_bytes": 3203861,
+      "compressed_bytes": 3202707
+    },
+    {
+      "archive_path": "tracking_report.json",
+      "uncompressed_bytes": 7581,
+      "compressed_bytes": 1707
+    },
+    {
+      "archive_path": "validation_report.md",
+      "uncompressed_bytes": 14789,
+      "compressed_bytes": 6572
+    }
+  ],
+  "timestamp_utc": "2026-12-29T15:37:50.691038+00:00",
+  "skipped_during_packaging": [
+    "preview/index_template.html (template skipped)",
+    "scripts/evaluate_emote.py (prior reference template skipped)",
+    "scripts/export_preview_data.py (prior reference template skipped)",
+    "scripts/render_comparison.py (prior reference template skipped)",
+    "scripts/retarget_emote_r15.py (prior reference template skipped)",
+    "scripts/retarget_emote_r15_v2.py (prior reference template skipped)",
+    "scripts/track_emote.py (prior reference template skipped)",
+    "scripts/track_emote_v2.py (prior reference template skipped)",
+    "scripts/validate_fbx.py (prior reference template skipped)"
+  ]
+}

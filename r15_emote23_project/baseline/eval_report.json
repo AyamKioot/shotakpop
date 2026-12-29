@@ -1,0 +1,169 @@
+{
+  "label": "baseline_v0",
+  "evaluator_version": "emote23_jump_aware_v1",
+  "frames": 200,
+  "fps": 30.0,
+  "duration_sec": 6.667,
+  "tracking_and_observation_coverage": {
+    "detection_rate_pct": 100.0,
+    "detected_frames": 200,
+    "landmark_status_pct": {
+      "detected": 86.55,
+      "interpolated": 7.52,
+      "reconstructed": 5.94
+    },
+    "mean_upper_body_conf": 0.7916,
+    "mean_lower_body_conf": 0.9203,
+    "mean_head_conf": 0.98,
+    "landmark_2d_jump_spikes_gt_006": 0,
+    "world_bone_length_cv_pct": 10.46
+  },
+  "retargeting_fidelity_observed_only": {
+    "observed_limb_samples": 1213,
+    "mean_3d_limb_dir_error_deg": 1.32,
+    "upper_arm_dir_error_deg": 1.21,
+    "forearm_dir_error_deg": 4.97,
+    "upper_leg_dir_error_deg": 0.61,
+    "lower_leg_dir_error_deg": 0.37,
+    "leg_dir_error_deg": 0.49,
+    "elbow_angle_error_deg": 3.51,
+    "knee_angle_error_deg": 0.54,
+    "torso_yaw_error_deg": 0.25,
+    "torso_roll_error_deg": 0.18,
+    "pelvis_roll_error_deg": 0.07,
+    "head_pitch_error_deg": 1.85,
+    "head_roll_error_deg": 0.47,
+    "aligned_2d_joint_pos_err_thu": 0.3098,
+    "wrist_speed_correlation_r": 0.808,
+    "ankle_speed_correlation_r": 0.8243
+  },
+  "reconstructed_or_interpolated_segments": {
+    "limb_samples": 387,
+    "mean_3d_limb_dir_error_deg": 4.68
+  },
+  "jump_and_airborne_metrics": {
+    "planted_frames_count": 159,
+    "double_stepping_frames_count": 21,
+    "airborne_frames_count": 20,
+    "airborne_mean_lowest_sole_y_m": 0.0419,
+    "airborne_max_lowest_sole_y_m": 0.0792,
+    "standing_root_y_m": 0.8915,
+    "total_jumps": 3,
+    "jumps_with_valid_clearance_ge_4cm": 3,
+    "mean_jump_timing_error_ms": 33.3,
+    "mean_apex_timing_error_ms": 11.1,
+    "per_jump": [
+      {
+        "jump_id": 1,
+        "ref_frames": {
+          "takeoff": 10,
+          "apex": 14,
+          "landing": 18
+        },
+        "r15_frames": {
+          "takeoff": 12,
+          "apex": 13,
+          "landing": 16
+        },
+        "timing_delta_ms": {
+          "takeoff_signed_ms": 66.7,
+          "apex_signed_ms": -33.4,
+          "landing_signed_ms": -66.7,
+          "mean_abs_ms": 55.6
+        },
+        "ref_peak_height_norm_thu": 0.0497,
+        "ref_expected_pelvis_lift_m": 0.0249,
+        "r15_peak_pelvis_lift_m": 0.0587,
+        "r15_apex_sole_y_m": 0.0608,
+        "r15_peak_sole_y_m": 0.0674,
+        "airborne_clearance_pass_ge_4cm": true
+      },
+      {
+        "jump_id": 2,
+        "ref_frames": {
+          "takeoff": 96,
+          "apex": 99,
+          "landing": 103
+        },
+        "r15_frames": {
+          "takeoff": 97,
+          "apex": 99,
+          "landing": 102
+        },
+        "timing_delta_ms": {
+          "takeoff_signed_ms": 33.3,
+          "apex_signed_ms": 0.0,
+          "landing_signed_ms": -33.3,
+          "mean_abs_ms": 22.2
+        },
+        "ref_peak_height_norm_thu": 0.1886,
+        "ref_expected_pelvis_lift_m": 0.0943,
+        "r15_peak_pelvis_lift_m": 0.076,
+        "r15_apex_sole_y_m": 0.0792,
+        "r15_peak_sole_y_m": 0.0792,
+        "airborne_clearance_pass_ge_4cm": true
+      },
+      {
+        "jump_id": 3,
+        "ref_frames": {
+          "takeoff": 120,
+          "apex": 123,
+          "landing": 125
+        },
+        "r15_frames": {
+          "takeoff": 121,
+          "apex": 123,
+          "landing": 126
+        },
+        "timing_delta_ms": {
+          "takeoff_signed_ms": 33.3,
+          "apex_signed_ms": 0.0,
+          "landing_signed_ms": 33.3,
+          "mean_abs_ms": 22.2
+        },
+        "ref_peak_height_norm_thu": 0.4057,
+        "ref_expected_pelvis_lift_m": 0.2029,
+        "r15_peak_pelvis_lift_m": 0.1089,
+        "r15_apex_sole_y_m": 0.0644,
+        "r15_peak_sole_y_m": 0.0644,
+        "airborne_clearance_pass_ge_4cm": true
+      }
+    ]
+  },
+  "physical_and_qc": {
+    "planted_min_sole_y_m": 0.0,
+    "planted_max_sole_y_m": 0.0831,
+    "planted_mean_sole_y_m": 0.0185,
+    "overall_min_sole_y_m": 0.0,
+    "overall_max_sole_y_m": 0.0792,
+    "floor_penetration_frames_lt_neg15mm": 0,
+    "planted_floating_frames_gt_4cm": 34,
+    "any_planted_foot_floating_frames_gt_4cm": 43,
+    "planted_foot_slide_samples": 135,
+    "planted_foot_slide_mean_cm_per_frame": 0.892,
+    "arm_head_clip_frames": 0,
+    "arm_torso_clip_frames": 0,
+    "root_acc_rms_overall_m_s2": 10.794,
+    "root_acc_rms_grounded_m_s2": 10.291,
+    "rot_jump_source": "qc_report_fbx_reimport",
+    "max_bone_rot_jump_deg": 26.0,
+    "bones_with_jump_gt_22deg": 5,
+    "bones_with_jump_gt_30deg": 0,
+    "nan_inf_values": 0
+  },
+  "composite_error_index_lower_is_better": 22.06,
+  "composite_formula": "1.00*mean_3d_limb_dir_deg + 0.70*head_pitch_deg + 0.60*torso_yaw_deg + 0.60*torso_roll_deg + 25.0*aligned_2d_pos_thu + 0.45*floor_bad_pct + 0.35*clip_pct + 8.00*(1 - max(0, wrist_speed_r)) + 0.05*mean_jump_timing_ms + 12.0*failed_jump_clearance_frac + 1.50*max(0, planted_foot_slide_cm - 0.5)",
+  "metric_units": {
+    "3d_limb_dir_error": "degrees (geodesic vector angle on detected vis>=0.50 limbs)",
+    "elbow_knee_angle_error": "degrees (abs flexion angle diff on detected vis>=0.50 triplets)",
+    "torso_yaw_roll_pelvis_roll": "degrees (XZ yaw / Y-elevation roll diff on detected vis>=0.60)",
+    "head_pitch_roll": "degrees (nose-ear_mid pitch / ear-ear roll diff on detected vis>=0.60)",
+    "aligned_2d_joint_pos_err": "THU (Torso-Height Units after hip-center & torso-height alignment)",
+    "wrist_ankle_speed_corr": "Pearson r (dimensionless, [-1, 1])",
+    "sole_y_and_pelvis_lift": "meters (Y-up world space, floor at Y=0.000m, sole offset=0.04m)",
+    "planted_foot_slide": "cm/frame (horizontal XZ foot displacement on consecutive planted frames only)",
+    "jump_timing_error": "milliseconds (delta vs reference takeoff/apex/landing PTS timestamps)",
+    "root_acc_rms": "m/s^2 (second finite difference of HumanoidRootPart world position * fps^2)",
+    "bone_rot_jump": "degrees/frame (max frame-to-frame local quaternion angle step)"
+  }
+}

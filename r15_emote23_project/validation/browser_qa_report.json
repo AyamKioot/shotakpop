@@ -1,0 +1,560 @@
+{
+  "timestamp_utc": "2026-12-29T15:38:30.959212+00:00",
+  "server_port": 8767,
+  "standalone_bytes": 4528888,
+  "overall_pass": true,
+  "results": {
+    "local_http_preview": {
+      "target": "local_http_preview",
+      "url": "http://127.0.0.1:8767/preview/index.html",
+      "http_status": 200,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "error_banner_text": "",
+      "mobile_overflow": {
+        "scrollWidth": 390,
+        "innerWidth": 390
+      },
+      "mobile_canvas": {
+        "ok": true,
+        "rect": [
+          368,
+          422
+        ],
+        "px": [
+          736,
+          844
+        ]
+      },
+      "mobile_screenshot": "/home/antigravity/r15_emote23_project/validation/browser_qa_android_portrait.png",
+      "desktop": {
+        "overflow": {
+          "scrollWidth": 1280,
+          "innerWidth": 1280
+        },
+        "canvas": {
+          "ok": true,
+          "rect": [
+            741,
+            470
+          ],
+          "px": [
+            740,
+            470
+          ]
+        },
+        "screenshot": "/home/antigravity/r15_emote23_project/validation/browser_qa_desktop_compare.png"
+      },
+      "playback": {
+        "f_play_1": 40,
+        "f_play_2": 54,
+        "pause_button_text": "Play",
+        "f_paused_1": 55,
+        "f_paused_2": 55,
+        "f_before_restart": 51,
+        "f_restart": 4,
+        "t_restart": "00.10s / 06.67s",
+        "step_sequence": [
+          11,
+          12,
+          13,
+          12
+        ],
+        "loop_states": [
+          "Loop: ON",
+          "Loop: OFF",
+          "Loop: ON"
+        ]
+      },
+      "scrub_checks": {
+        "14": {
+          "frame_label": "Frame 15 / 200",
+          "time_label": "00.47s / 06.67s",
+          "phase_badge": "APEX",
+          "foot_L": "L: AIRBORNE (+27cm)",
+          "foot_R": "R: AIRBORNE (+18cm)",
+          "hud_elev": "Root: 1.06m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 0.467,
+            "duration": 6.667,
+            "hidden": false
+          }
+        },
+        "99": {
+          "frame_label": "Frame 100 / 200",
+          "time_label": "03.30s / 06.67s",
+          "phase_badge": "APEX",
+          "foot_L": "L: AIRBORNE (+13cm)",
+          "foot_R": "R: AIRBORNE (+16cm)",
+          "hud_elev": "Root: 1.02m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 3.3,
+            "duration": 6.667,
+            "hidden": false
+          }
+        },
+        "123": {
+          "frame_label": "Frame 124 / 200",
+          "time_label": "04.10s / 06.67s",
+          "phase_badge": "APEX",
+          "foot_L": "L: AIRBORNE (+11cm)",
+          "foot_R": "R: AIRBORNE (+12cm)",
+          "hud_elev": "Root: 1.04m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 4.1,
+            "duration": 6.667,
+            "hidden": false
+          }
+        },
+        "199": {
+          "frame_label": "Frame 200 / 200",
+          "time_label": "06.63s / 06.67s",
+          "phase_badge": "GROUNDED",
+          "foot_L": "L: PLANTED (+0cm)",
+          "foot_R": "R: STEPPING (+2cm)",
+          "hud_elev": "Root: 0.93m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 6.633,
+            "duration": 6.667,
+            "hidden": false
+          }
+        }
+      },
+      "speeds_tested": [
+        {
+          "speed": "0.25",
+          "active": true
+        },
+        {
+          "speed": "0.5",
+          "active": true
+        },
+        {
+          "speed": "1",
+          "active": true
+        },
+        {
+          "speed": "1.5",
+          "active": true
+        },
+        {
+          "speed": "2",
+          "active": true
+        }
+      ],
+      "cams_tested": [
+        {
+          "cam": "ref",
+          "active": true
+        },
+        {
+          "cam": "persp",
+          "active": true
+        },
+        {
+          "cam": "front",
+          "active": true
+        },
+        {
+          "cam": "side",
+          "active": true
+        },
+        {
+          "cam": "back",
+          "active": true
+        }
+      ],
+      "toggles": {
+        "skeleton": [
+          "Skeleton: OFF",
+          "Skeleton: ON",
+          "Skeleton: OFF"
+        ],
+        "foot": [
+          "Foot: ON",
+          "Foot: OFF",
+          "Foot: ON"
+        ],
+        "ref_source": [
+          "Mode: Video Ref",
+          "Mode: Skeleton 2D",
+          "Mode: Video Ref"
+        ],
+        "ref_panel": [
+          "Ref: ON",
+          "Ref: OFF",
+          "Ref: ON"
+        ]
+      },
+      "modes_tested": [
+        {
+          "mode": "final",
+          "active": true
+        },
+        {
+          "mode": "baseline",
+          "active": true
+        },
+        {
+          "mode": "compare",
+          "active": true
+        }
+      ],
+      "downloads_tested": [
+        {
+          "selector": "#dlFbx",
+          "label": "emote.fbx",
+          "visible": true,
+          "suggested_filename": "emote.fbx",
+          "downloaded_bytes": 665596,
+          "pass": true
+        },
+        {
+          "selector": "#dlGlb",
+          "label": "emote.glb",
+          "visible": true,
+          "suggested_filename": "emote.glb",
+          "downloaded_bytes": 256368,
+          "pass": true
+        },
+        {
+          "selector": "#dlMotion",
+          "label": "motion_data.json",
+          "visible": true,
+          "suggested_filename": "motion_data.json",
+          "downloaded_bytes": 650087,
+          "pass": true
+        },
+        {
+          "selector": "#dlComp",
+          "label": "comparison_preview.mp4",
+          "visible": true,
+          "suggested_filename": "comparison_preview.mp4",
+          "downloaded_bytes": 2850623,
+          "pass": true
+        },
+        {
+          "selector": "#dlTrack",
+          "label": "tracking_preview.mp4",
+          "visible": true,
+          "suggested_filename": "tracking_preview.mp4",
+          "downloaded_bytes": 3203861,
+          "pass": true
+        },
+        {
+          "selector": "#dlZip",
+          "label": "roblox_r15_emote23_final.zip",
+          "visible": true,
+          "suggested_filename": "roblox_r15_emote23_final.zip",
+          "downloaded_bytes": 8421050,
+          "pass": true
+        }
+      ],
+      "checks": {
+        "http_200_or_file_loaded": true,
+        "zero_console_errors": true,
+        "zero_page_errors": true,
+        "zero_failed_requests": true,
+        "error_banner_hidden": true,
+        "mobile_no_horizontal_overflow": true,
+        "canvas_rendered": true,
+        "playback_advances": true,
+        "pause_holds_frame": true,
+        "restart_resets_to_start": true,
+        "frame_step_prev_next_exact": true,
+        "loop_toggle_works": true,
+        "scrubber_jump1_apex_hud": true,
+        "scrubber_jump2_apex_hud": true,
+        "scrubber_jump3_apex_hud": true,
+        "scrubber_end_grounded_hud": true,
+        "ref_video_loaded_and_synced": true,
+        "all_5_speeds_work": true,
+        "all_5_camera_presets_work": true,
+        "skeleton_toggle_works": true,
+        "foot_toggle_works": true,
+        "ref_source_toggle_works": true,
+        "ref_visibility_toggle_works": true,
+        "all_3_modes_work": true,
+        "all_downloads_work": true
+      },
+      "pass": true
+    },
+    "standalone_android_html": {
+      "target": "standalone_android_html",
+      "url": "file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/81750569-8074-42b6-bff3-7f3b0860eb3c/roblox_r15_emote23_preview.html",
+      "http_status": 200,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "error_banner_text": "",
+      "mobile_overflow": {
+        "scrollWidth": 390,
+        "innerWidth": 390
+      },
+      "mobile_canvas": {
+        "ok": true,
+        "rect": [
+          368,
+          422
+        ],
+        "px": [
+          736,
+          844
+        ]
+      },
+      "mobile_screenshot": "/home/antigravity/r15_emote23_project/validation/browser_qa_standalone_android.png",
+      "desktop": {
+        "overflow": {
+          "scrollWidth": 1280,
+          "innerWidth": 1280
+        },
+        "canvas": {
+          "ok": true,
+          "rect": [
+            741,
+            470
+          ],
+          "px": [
+            740,
+            470
+          ]
+        },
+        "screenshot": "/home/antigravity/r15_emote23_project/validation/browser_qa_standalone_desktop.png"
+      },
+      "playback": {
+        "f_play_1": 40,
+        "f_play_2": 53,
+        "pause_button_text": "Play",
+        "f_paused_1": 55,
+        "f_paused_2": 55,
+        "f_before_restart": 51,
+        "f_restart": 4,
+        "t_restart": "00.10s / 06.67s",
+        "step_sequence": [
+          11,
+          12,
+          13,
+          12
+        ],
+        "loop_states": [
+          "Loop: ON",
+          "Loop: OFF",
+          "Loop: ON"
+        ]
+      },
+      "scrub_checks": {
+        "14": {
+          "frame_label": "Frame 15 / 200",
+          "time_label": "00.47s / 06.67s",
+          "phase_badge": "APEX",
+          "foot_L": "L: AIRBORNE (+27cm)",
+          "foot_R": "R: AIRBORNE (+18cm)",
+          "hud_elev": "Root: 1.06m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 0.467,
+            "duration": 6.667,
+            "hidden": false
+          }
+        },
+        "99": {
+          "frame_label": "Frame 100 / 200",
+          "time_label": "03.30s / 06.67s",
+          "phase_badge": "APEX",
+          "foot_L": "L: AIRBORNE (+13cm)",
+          "foot_R": "R: AIRBORNE (+16cm)",
+          "hud_elev": "Root: 1.02m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 3.3,
+            "duration": 6.667,
+            "hidden": false
+          }
+        },
+        "123": {
+          "frame_label": "Frame 124 / 200",
+          "time_label": "04.10s / 06.67s",
+          "phase_badge": "APEX",
+          "foot_L": "L: AIRBORNE (+11cm)",
+          "foot_R": "R: AIRBORNE (+12cm)",
+          "hud_elev": "Root: 1.04m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 4.1,
+            "duration": 6.667,
+            "hidden": false
+          }
+        },
+        "199": {
+          "frame_label": "Frame 200 / 200",
+          "time_label": "06.63s / 06.67s",
+          "phase_badge": "GROUNDED",
+          "foot_L": "L: PLANTED (+0cm)",
+          "foot_R": "R: STEPPING (+2cm)",
+          "hud_elev": "Root: 0.93m",
+          "ref_video": {
+            "readyState": 4,
+            "videoWidth": 432,
+            "videoHeight": 768,
+            "currentTime": 6.633,
+            "duration": 6.667,
+            "hidden": false
+          }
+        }
+      },
+      "speeds_tested": [
+        {
+          "speed": "0.25",
+          "active": true
+        },
+        {
+          "speed": "0.5",
+          "active": true
+        },
+        {
+          "speed": "1",
+          "active": true
+        },
+        {
+          "speed": "1.5",
+          "active": true
+        },
+        {
+          "speed": "2",
+          "active": true
+        }
+      ],
+      "cams_tested": [
+        {
+          "cam": "ref",
+          "active": true
+        },
+        {
+          "cam": "persp",
+          "active": true
+        },
+        {
+          "cam": "front",
+          "active": true
+        },
+        {
+          "cam": "side",
+          "active": true
+        },
+        {
+          "cam": "back",
+          "active": true
+        }
+      ],
+      "toggles": {
+        "skeleton": [
+          "Skeleton: OFF",
+          "Skeleton: ON",
+          "Skeleton: OFF"
+        ],
+        "foot": [
+          "Foot: ON",
+          "Foot: OFF",
+          "Foot: ON"
+        ],
+        "ref_source": [
+          "Mode: Video Ref",
+          "Mode: Skeleton 2D",
+          "Mode: Video Ref"
+        ],
+        "ref_panel": [
+          "Ref: ON",
+          "Ref: OFF",
+          "Ref: ON"
+        ]
+      },
+      "modes_tested": [
+        {
+          "mode": "final",
+          "active": true
+        },
+        {
+          "mode": "baseline",
+          "active": true
+        },
+        {
+          "mode": "compare",
+          "active": true
+        }
+      ],
+      "downloads_tested": [
+        {
+          "selector": "#downloadGrid button:has-text(\"emote.fbx\")",
+          "label": "emote.fbx",
+          "visible": true,
+          "suggested_filename": "emote.fbx",
+          "downloaded_bytes": 665596,
+          "pass": true
+        },
+        {
+          "selector": "#downloadGrid button:has-text(\"emote.glb\")",
+          "label": "emote.glb",
+          "visible": true,
+          "suggested_filename": "emote.glb",
+          "downloaded_bytes": 256368,
+          "pass": true
+        },
+        {
+          "selector": "#downloadGrid button:has-text(\"motion_data.json\")",
+          "label": "motion_data.json",
+          "visible": true,
+          "suggested_filename": "motion_data.json",
+          "downloaded_bytes": 650087,
+          "pass": true
+        }
+      ],
+      "checks": {
+        "http_200_or_file_loaded": true,
+        "zero_console_errors": true,
+        "zero_page_errors": true,
+        "zero_failed_requests": true,
+        "error_banner_hidden": true,
+        "mobile_no_horizontal_overflow": true,
+        "canvas_rendered": true,
+        "playback_advances": true,
+        "pause_holds_frame": true,
+        "restart_resets_to_start": true,
+        "frame_step_prev_next_exact": true,
+        "loop_toggle_works": true,
+        "scrubber_jump1_apex_hud": true,
+        "scrubber_jump2_apex_hud": true,
+        "scrubber_jump3_apex_hud": true,
+        "scrubber_end_grounded_hud": true,
+        "ref_video_loaded_and_synced": true,
+        "all_5_speeds_work": true,
+        "all_5_camera_presets_work": true,
+        "skeleton_toggle_works": true,
+        "foot_toggle_works": true,
+        "ref_source_toggle_works": true,
+        "ref_visibility_toggle_works": true,
+        "all_3_modes_work": true,
+        "all_downloads_work": true
+      },
+      "pass": true
+    }
+  }
+}

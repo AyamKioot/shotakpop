@@ -1,0 +1,85 @@
+{
+  "rig": "Roblox R15 (16 bones)",
+  "retargeter": "emote23_jump_contact_aware_v1",
+  "params": {
+    "clearance_enabled": true,
+    "foot_lock_enabled": true,
+    "jump_grounding_enabled": true,
+    "jump_height_scale": 1.0,
+    "cam_comp_scale": 1.0,
+    "cam_comp_sign": -1.0,
+    "max_sway_x": 0.32,
+    "max_sway_y": 0.22,
+    "smooth_passes": 2,
+    "max_step_deg": 26.0,
+    "foot_lock_gain": 0.78
+  },
+  "frames": 200,
+  "fps": 30,
+  "duration_sec": 6.667,
+  "jump_grounding_diagnostics": {
+    "jump_grounding_enabled": true,
+    "planted_frames": 159,
+    "airborne_frames": 41,
+    "airborne_spans": [
+      [
+        10,
+        17
+      ],
+      [
+        50,
+        55
+      ],
+      [
+        96,
+        102
+      ],
+      [
+        120,
+        127
+      ],
+      [
+        134,
+        135
+      ],
+      [
+        140,
+        149
+      ]
+    ],
+    "max_airborne_lowest_sole_m": 0.0792,
+    "max_root_z_shift_m": 0.0404,
+    "min_root_z_shift_m": -0.1541
+  },
+  "root_translation_min": [
+    -0.1819,
+    -0.1618,
+    -0.1541
+  ],
+  "root_translation_max": [
+    0.088,
+    0.0587,
+    0.0404
+  ],
+  "max_bone_angle_deg": {
+    "HumanoidRootPart": 40.21,
+    "LowerTorso": 10.65,
+    "UpperTorso": 40.01,
+    "Head": 54.74,
+    "LeftUpperArm": 110.03,
+    "LeftLowerArm": 175.66,
+    "LeftHand": 63.52,
+    "RightUpperArm": 74.67,
+    "RightLowerArm": 162.64,
+    "RightHand": 64.35,
+    "LeftUpperLeg": 37.86,
+    "LeftLowerLeg": 71.12,
+    "LeftFoot": 41.92,
+    "RightUpperLeg": 47.18,
+    "RightLowerLeg": 68.59,
+    "RightFoot": 38.6
+  },
+  "fbx_bytes": 665516,
+  "glb_bytes": 256368,
+  "blend_bytes": 1703476
+}

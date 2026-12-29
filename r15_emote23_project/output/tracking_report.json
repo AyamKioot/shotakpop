@@ -1,0 +1,299 @@
+{
+  "tracker_version": "v3_emote23_identity_jump_aware",
+  "source_video": "/home/antigravity/r15_emote23_project/input/tiktok_ref_h264.mp4",
+  "outputs": {
+    "motion_data_json": "/home/antigravity/r15_emote23_project/output/motion_data.json",
+    "tracking_report_json": "/home/antigravity/r15_emote23_project/output/tracking_report.json",
+    "tracking_preview_mp4": "/home/antigravity/r15_emote23_project/output/tracking_preview.mp4",
+    "overlay_sheet": {
+      "path": "/home/antigravity/r15_emote23_project/tracking/tracking_overlay_sheet.jpg",
+      "tiles": 24,
+      "grid": [
+        4,
+        6
+      ],
+      "resolution": [
+        1468,
+        1868
+      ],
+      "first_frame": 0,
+      "last_frame": 199,
+      "first_t": 0.0,
+      "last_t": 6.6333
+    }
+  },
+  "segment": {
+    "start_frame": 181,
+    "end_frame": 380,
+    "source_start_t": 6.0333,
+    "source_end_t": 12.6667,
+    "frame_count": 200,
+    "fps": 30.0,
+    "duration_sec": 6.6667,
+    "under_10s_roblox_spec": true,
+    "source_is_vfr": false
+  },
+  "identity_tracking": {
+    "pass1_detected_frames": 188,
+    "pass2_detected_frames": 200,
+    "pass2_fallback_to_pass1_frames": 17,
+    "mean_identity_score": 0.7984,
+    "min_identity_score": 0.4706,
+    "p10_identity_score": 0.7085,
+    "mean_stripe_score": 0.887,
+    "mean_head_dark_score": 0.9724,
+    "frames_with_other_persons": 198,
+    "max_simultaneous_poses_detected": 7,
+    "occlusion_frames_count": 175,
+    "occlusion_frame_range": [
+      0,
+      199
+    ]
+  },
+  "landmark_quality": {
+    "major_joints_detected_pct": 85.12,
+    "major_joints_interpolated_pct": 5.83,
+    "major_joints_reconstructed_pct": 9.04,
+    "mean_upper_body_confidence": 0.7916,
+    "mean_lower_body_confidence": 0.9203,
+    "low_foot_confidence_frames_count": 0,
+    "low_confidence_segments": [
+      {
+        "start_frame": 31,
+        "end_frame": 32,
+        "frame_count": 2,
+        "start_t": 1.0333,
+        "end_t": 1.0667,
+        "affected_joints": [
+          "left_wrist",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "other_person_occlusion"
+        ]
+      },
+      {
+        "start_frame": 42,
+        "end_frame": 43,
+        "frame_count": 2,
+        "start_t": 1.4,
+        "end_t": 1.4333,
+        "affected_joints": [
+          "left_wrist",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "other_person_occlusion"
+        ]
+      },
+      {
+        "start_frame": 46,
+        "end_frame": 47,
+        "frame_count": 2,
+        "start_t": 1.5333,
+        "end_t": 1.5667,
+        "affected_joints": [
+          "left_elbow",
+          "left_wrist",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "other_person_occlusion"
+        ]
+      },
+      {
+        "start_frame": 54,
+        "end_frame": 56,
+        "frame_count": 3,
+        "start_t": 1.8,
+        "end_t": 1.8667,
+        "affected_joints": [
+          "left_elbow",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "long_gap_or_occluded_reconstruction",
+          "other_person_occlusion"
+        ]
+      },
+      {
+        "start_frame": 121,
+        "end_frame": 122,
+        "frame_count": 2,
+        "start_t": 4.0333,
+        "end_t": 4.0667,
+        "affected_joints": [
+          "left_wrist",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "other_person_occlusion"
+        ]
+      },
+      {
+        "start_frame": 136,
+        "end_frame": 137,
+        "frame_count": 2,
+        "start_t": 4.5333,
+        "end_t": 4.5667,
+        "affected_joints": [
+          "left_wrist",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "long_gap_or_occluded_reconstruction",
+          "other_person_occlusion"
+        ]
+      },
+      {
+        "start_frame": 145,
+        "end_frame": 149,
+        "frame_count": 5,
+        "start_t": 4.8333,
+        "end_t": 4.9667,
+        "affected_joints": [
+          "left_elbow",
+          "left_wrist",
+          "right_elbow",
+          "right_wrist"
+        ],
+        "reasons": [
+          "long_gap_or_occluded_reconstruction",
+          "other_person_occlusion"
+        ]
+      }
+    ],
+    "cleaning_stats": {
+      "spikes_rejected": 522,
+      "hijacks_rejected": 3,
+      "bone_outliers_rejected": 7,
+      "bone_length_projections": 111,
+      "canonical_bone_lengths_m": {
+        "upper_arm": 0.198,
+        "forearm": 0.1646,
+        "thigh": 0.3486,
+        "shin": 0.3592
+      },
+      "bone_length_cv_before_pct": 14.75,
+      "bone_length_cv_after_pct": 10.75
+    }
+  },
+  "camera_and_jumps": {
+    "summary": {
+      "effective_fps": 30.0003,
+      "canonical_torso_height_px": 359.59,
+      "pelvis_baseline_above_floor_th": 1.3389,
+      "pelvis_height_norm_range": [
+        -0.1522,
+        0.4057
+      ],
+      "camera_cumulative_pan_px": [
+        -81.44,
+        -0.2
+      ],
+      "camera_scale_range": [
+        0.7728,
+        1.0
+      ],
+      "camera_mean_bg_inliers": 121.3,
+      "floor_anchor_frames": 96,
+      "jump_count": 3,
+      "foot_state_counts": {
+        "left": {
+          "planted": 148,
+          "stepping": 32,
+          "airborne": 20
+        },
+        "right": {
+          "planted": 40,
+          "stepping": 140,
+          "airborne": 20
+        },
+        "phases": {
+          "grounded": 127,
+          "preparation": 24,
+          "takeoff": 3,
+          "ascent": 5,
+          "apex": 5,
+          "descent": 7,
+          "landing": 6,
+          "recovery": 23
+        }
+      }
+    },
+    "jump_segments": [
+      {
+        "jump_id": 1,
+        "prep_frame": 0,
+        "takeoff_frame": 10,
+        "apex_frame": 14,
+        "landing_frame": 18,
+        "recovery_frame": 29,
+        "prep_t": 0.0,
+        "takeoff_t": 0.3333,
+        "apex_t": 0.4667,
+        "landing_t": 0.6,
+        "recovery_t": 0.9667,
+        "source_prep_t": 6.0333,
+        "source_takeoff_t": 6.3667,
+        "source_apex_t": 6.5,
+        "source_landing_t": 6.6333,
+        "source_recovery_t": 7.0,
+        "peak_height_norm": 0.0497,
+        "airtime_sec": 0.2667,
+        "truncated_landing": false,
+        "truncated_recovery": false
+      },
+      {
+        "jump_id": 2,
+        "prep_frame": 88,
+        "takeoff_frame": 96,
+        "apex_frame": 99,
+        "landing_frame": 103,
+        "recovery_frame": 112,
+        "prep_t": 2.9333,
+        "takeoff_t": 3.2,
+        "apex_t": 3.3,
+        "landing_t": 3.4333,
+        "recovery_t": 3.7333,
+        "source_prep_t": 8.9667,
+        "source_takeoff_t": 9.2333,
+        "source_apex_t": 9.3333,
+        "source_landing_t": 9.4667,
+        "source_recovery_t": 9.7667,
+        "peak_height_norm": 0.1886,
+        "airtime_sec": 0.2333,
+        "truncated_landing": false,
+        "truncated_recovery": false
+      },
+      {
+        "jump_id": 3,
+        "prep_frame": 114,
+        "takeoff_frame": 120,
+        "apex_frame": 123,
+        "landing_frame": 125,
+        "recovery_frame": 131,
+        "prep_t": 3.8,
+        "takeoff_t": 4.0,
+        "apex_t": 4.1,
+        "landing_t": 4.1667,
+        "recovery_t": 4.3667,
+        "source_prep_t": 9.8333,
+        "source_takeoff_t": 10.0333,
+        "source_apex_t": 10.1333,
+        "source_landing_t": 10.2,
+        "source_recovery_t": 10.4,
+        "peak_height_norm": 0.4057,
+        "airtime_sec": 0.1667,
+        "truncated_landing": false,
+        "truncated_recovery": false
+      }
+    ]
+  }
+}

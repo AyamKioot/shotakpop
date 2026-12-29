@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+*.blend1
+*.tmp
+.DS_Store
+r15_emote23_project/frames/
+r15_emote23_project/input/extracted/
+r15_emote_project/frames/

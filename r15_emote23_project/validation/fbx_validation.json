@@ -1,0 +1,237 @@
+{
+  "timestamp_utc": "2026-12-29T15:25:36.091173+00:00",
+  "blender_version": "4.0.2",
+  "fbx_file": "/home/antigravity/r15_emote23_project/output/emote.fbx",
+  "fbx_bytes": 665596,
+  "armature_name": "RobloxR15",
+  "mesh_count": 16,
+  "bone_count": 16,
+  "missing_bones": [],
+  "extra_bones": [],
+  "mixamo_bones": [],
+  "leaf_like_bones": [],
+  "hierarchy_mismatches": [],
+  "bones_missing_tracks": [],
+  "bones_missing_rotation": [],
+  "root_has_location_track": true,
+  "unknown_track_bones": [],
+  "fcurve_rotation_modes": [
+    "rotation_quaternion"
+  ],
+  "action_name": "RobloxR15|Scene",
+  "actions_count": 1,
+  "fcurves_count": 169,
+  "total_keyframes": 33800,
+  "frame_range": [
+    2,
+    201
+  ],
+  "frame_count": 200,
+  "fps": 30,
+  "fps_base": 1.0,
+  "effective_fps": 30.0,
+  "duration_sec": 6.6667,
+  "duration_under_10s": true,
+  "motion_data_match": {
+    "motion_json_path": "/home/antigravity/r15_emote23_project/output/motion_data.json",
+    "expected_fps": 30.0,
+    "actual_effective_fps": 30.0,
+    "fps_delta": 0.0,
+    "fps_match": true,
+    "expected_frame_count": 200,
+    "actual_frame_count": 200,
+    "frame_count_delta": 0,
+    "frame_count_match": true,
+    "expected_duration_sec": 6.6667,
+    "actual_duration_sec": 6.6667,
+    "duration_delta_sec": 0.0,
+    "duration_match": true
+  },
+  "nan_values": 0,
+  "inf_values": 0,
+  "nan_keyframe_values": 0,
+  "nan_pose_values": 0,
+  "max_scale_drift": 0.0,
+  "per_bone_scale_drift": {
+    "HumanoidRootPart": 0.0,
+    "LowerTorso": 0.0,
+    "UpperTorso": 0.0,
+    "Head": 0.0,
+    "LeftUpperArm": 0.0,
+    "LeftLowerArm": 0.0,
+    "LeftHand": 0.0,
+    "RightLowerArm": 0.0,
+    "RightHand": 0.0,
+    "LeftUpperLeg": 0.0,
+    "LeftLowerLeg": 0.0,
+    "LeftFoot": 0.0,
+    "RightUpperLeg": 0.0,
+    "RightLowerLeg": 0.0,
+    "RightFoot": 0.0,
+    "RightUpperArm": 0.0
+  },
+  "max_limb_length_drift_m": 1e-06,
+  "rotation_continuity": {
+    "flip_threshold_deg": 90.0,
+    "advisory_threshold_deg": 45.0,
+    "overall_max_jump_deg": 39.91,
+    "max_frame_to_frame_jump_deg": {
+      "HumanoidRootPart": 9.82,
+      "LowerTorso": 1.83,
+      "UpperTorso": 9.06,
+      "Head": 21.5,
+      "LeftUpperArm": 31.79,
+      "LeftLowerArm": 39.91,
+      "LeftHand": 32.88,
+      "RightUpperArm": 17.44,
+      "RightLowerArm": 39.29,
+      "RightHand": 29.47,
+      "LeftUpperLeg": 7.91,
+      "LeftLowerLeg": 13.66,
+      "LeftFoot": 30.72,
+      "RightUpperLeg": 18.15,
+      "RightLowerLeg": 23.56,
+      "RightFoot": 21.72
+    },
+    "max_jump_frame_idx_per_bone": {
+      "HumanoidRootPart": 62,
+      "LowerTorso": 128,
+      "UpperTorso": 63,
+      "Head": 62,
+      "LeftUpperArm": 91,
+      "LeftLowerArm": 93,
+      "LeftHand": 92,
+      "RightUpperArm": 166,
+      "RightLowerArm": 194,
+      "RightHand": 68,
+      "LeftUpperLeg": 123,
+      "LeftLowerLeg": 199,
+      "LeftFoot": 16,
+      "RightUpperLeg": 62,
+      "RightLowerLeg": 136,
+      "RightFoot": 136
+    },
+    "abnormal_rotation_flips": [],
+    "high_velocity_jumps_gt_45deg_count": 0,
+    "high_velocity_jumps_gt_45deg_sample": []
+  },
+  "root_world_analysis_blender_zup": {
+    "rest_root_z_m": 0.96,
+    "grounded_median_root_z_m": 0.8751,
+    "root_world_range_xyz": {
+      "x": [
+        -0.2001,
+        0.1718
+      ],
+      "y": [
+        -0.1567,
+        0.1088
+      ],
+      "z": [
+        0.8001,
+        1.0649
+      ]
+    },
+    "root_span_xyz_m": {
+      "dx": 0.3719,
+      "dy": 0.2655,
+      "dz": 0.2648
+    },
+    "max_horizontal_radial_drift_m": 0.2129,
+    "start_to_end_horizontal_offset_m": 0.1419,
+    "jump_elevation_above_rest_m": 0.1049,
+    "jump_elevation_above_grounded_median_m": 0.1897
+  },
+  "floor_and_jump_bounds": {
+    "foot_sole_offset_m": 0.04,
+    "min_foot_sole_z_m": 0.0092,
+    "max_both_feet_clearance_z_m": 0.2772,
+    "max_floor_penetration_m": 0.0,
+    "floor_penetration_threshold_m": 0.025,
+    "floor_penetration_frames": 0,
+    "planted_floating_frames_gt_4cm": 0,
+    "ankle_head_planted_floating_frames_gt_4cm": 13,
+    "mesh_foot_bounds": {
+      "min_mesh_foot_z_m": -0.0065,
+      "max_min_mesh_foot_z_m": 0.175,
+      "mesh_penetration_frames_gt_2p5cm": 0
+    },
+    "jump_segment_checks": [
+      {
+        "jump_id": 1,
+        "ref_takeoff_frame": 10,
+        "ref_apex_frame": 14,
+        "ref_landing_frame": 18,
+        "fbx_peak_root_frame": 14,
+        "fbx_peak_root_z_m": 1.0649,
+        "fbx_jump_elevation_m": 0.1897,
+        "fbx_peak_both_feet_clearance_m": 0.2772,
+        "fbx_peak_mesh_sole_clearance_m": 0.175,
+        "both_feet_left_floor": true
+      },
+      {
+        "jump_id": 2,
+        "ref_takeoff_frame": 96,
+        "ref_apex_frame": 99,
+        "ref_landing_frame": 103,
+        "fbx_peak_root_frame": 100,
+        "fbx_peak_root_z_m": 1.0227,
+        "fbx_jump_elevation_m": 0.1476,
+        "fbx_peak_both_feet_clearance_m": 0.2343,
+        "fbx_peak_mesh_sole_clearance_m": 0.126,
+        "both_feet_left_floor": true
+      },
+      {
+        "jump_id": 3,
+        "ref_takeoff_frame": 120,
+        "ref_apex_frame": 123,
+        "ref_landing_frame": 125,
+        "fbx_peak_root_frame": 122,
+        "fbx_peak_root_z_m": 1.0501,
+        "fbx_jump_elevation_m": 0.175,
+        "fbx_peak_both_feet_clearance_m": 0.1912,
+        "fbx_peak_mesh_sole_clearance_m": 0.1014,
+        "both_feet_left_floor": true
+      }
+    ]
+  },
+  "sidecar_checks": {
+    "glb": {
+      "checked": true,
+      "pass": true,
+      "path": "/home/antigravity/r15_emote23_project/output/emote.glb",
+      "bytes": 256368,
+      "magic": "glTF",
+      "version": 2,
+      "declared_length": 256368
+    },
+    "blend": {
+      "checked": true,
+      "pass": true,
+      "path": "/home/antigravity/r15_emote23_project/output/emote.blend",
+      "bytes": 1703476,
+      "format": "raw_blend"
+    }
+  },
+  "checks": {
+    "single_armature": true,
+    "exact_16_r15_bones": true,
+    "hierarchy_exact": true,
+    "no_mixamo_or_leaf_bones": true,
+    "single_clean_action": true,
+    "all_16_bones_animated": true,
+    "no_unknown_bone_tracks": true,
+    "duration_under_10s": true,
+    "motion_json_fps_and_frames_match": true,
+    "zero_nan_inf": true,
+    "zero_scale_drift": true,
+    "zero_limb_stretching": true,
+    "no_abnormal_rotation_flips": true,
+    "within_floor_penetration_bounds": true,
+    "glb_valid": true,
+    "blend_valid": true
+  },
+  "warnings": [],
+  "failures": [],
+  "overall_pass": true
+}
